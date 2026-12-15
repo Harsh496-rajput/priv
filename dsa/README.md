@@ -1,0 +1,33 @@
+# Python DSA Practice Hub
+
+Goal: 200 distinct practice problems, organized by topic. Each solution should include complexity notes and executable tests.
+
+## Available problems (5/200)
+
+- Two sum
+- Binary search
+- Maximum subarray
+- Move zeroes
+- Contains duplicate
+
+Run the array tests from the repository root:
+
+```sh
+python dsa/arrays.py
+```
+
+## Planned curriculum
+
+| Topic | Target |
+| --- | ---: |
+| Arrays and searching | 30 |
+| Strings and hashing | 30 |
+| Linked lists | 20 |
+| Stacks and queues | 20 |
+| Trees and heaps | 30 |
+| Graphs | 25 |
+| Dynamic programming | 30 |
+| Backtracking and greedy algorithms | 15 |
+| Total | 200 |
+
+Targets are planned, not completed problems. No external dependencies are needed for the current module.
