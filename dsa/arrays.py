@@ -50,8 +50,16 @@ def move_zeroes(nums):
 
 
 def contains_duplicate(nums):
-    """Detect repeated values. O(n) expected time and space."""
-    return len(set(nums)) != len(nums)
+    """Stop at the first repeated value in an iterable of hashable items.
+
+    Scanning k items takes O(k) expected time and O(k) extra space.
+    """
+    seen = set()
+    for value in nums:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False
 
 
 class ArrayTests(unittest.TestCase):
@@ -76,6 +84,12 @@ class ArrayTests(unittest.TestCase):
     def test_duplicates(self):
         self.assertTrue(contains_duplicate([1, 1]))
         self.assertFalse(contains_duplicate([]))
+        self.assertFalse(contains_duplicate(iter([1, 2, 3])))
+
+    def test_duplicate_stops_at_first_repeat(self):
+        values = iter([1, 2, 1, 3])
+        self.assertTrue(contains_duplicate(values))
+        self.assertEqual(next(values), 3)
 
 
 if __name__ == "__main__":
