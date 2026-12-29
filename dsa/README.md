@@ -2,11 +2,14 @@
 
 Goal: 200 distinct practice problems, organized by topic. Each solution should include complexity notes and executable tests.
 
-## Available problems (77/200)
+## Available problems (80/200)
 
 - Two sum
 - Binary search
 - Maximum subarray
+- Minimum subarray sum
+- Maximum product subarray
+- Maximum circular subarray
 - Move zeroes
 - Contains duplicate
 

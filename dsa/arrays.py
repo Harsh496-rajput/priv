@@ -62,6 +62,40 @@ def contains_duplicate(nums):
     return False
 
 
+def min_subarray(nums):
+    """Minimum nonempty contiguous sum. O(n) time and O(1) extra space."""
+    if not nums:
+        raise ValueError("Expected a nonempty array")
+    current = best = nums[0]
+    for i in range(1, len(nums)):
+        current = min(nums[i], current + nums[i])
+        best = min(best, current)
+    return best
+
+
+def max_product_subarray(nums):
+    """Maximum nonempty contiguous product. O(n) time and O(1) variables."""
+    if not nums:
+        raise ValueError("Expected a nonempty array")
+    low = high = best = nums[0]
+    for i in range(1, len(nums)):
+        # A negative factor can turn the smallest product into the largest.
+        x = nums[i]
+        candidates = (x, low * x, high * x)
+        low, high = min(candidates), max(candidates)
+        best = max(best, high)
+    return best
+
+
+def max_circular_subarray(nums):
+    """Maximum nonempty sum with at most one wrap. O(n) time, O(1) extra space."""
+    best = max_subarray(nums)
+    if best < 0:
+        # Removing the full array would incorrectly allow the empty sum.
+        return best
+    return max(best, sum(nums) - min_subarray(nums))
+
+
 class ArrayTests(unittest.TestCase):
     def test_two_sum(self):
         self.assertEqual(two_sum([3, 3], 6), (0, 1))
