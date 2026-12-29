@@ -35,4 +35,10 @@ Run binary tree tests: `python dsa/trees.py`.
 
 Run backtracking and greedy tests: `python dsa/greedy.py`.
 
+Run the complete suite with `python -m unittest discover -s dsa -p '*.py'`.
+
 No third-party packages are required for these tests.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the tested feature-branch and pull-request workflow.
