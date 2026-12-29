@@ -5,6 +5,7 @@ A work-in-progress Python data structures and algorithms practice repository.
 - [200-question practice sheet](dsa/QUESTIONS.md): topic-wise problem prompts, not a complete solution set.
 - [Practice roadmap](dsa/README.md): implemented problems and planned curriculum.
 - [Array solutions and unit tests](dsa/arrays.py): five starter algorithms with complexity notes.
+- [String and hashing solutions and tests](dsa/strings.py): 10 problems (questions 31–37, 41–43).
 
 ## Run the starter tests
 
@@ -14,4 +15,6 @@ From the repository root, using Python 3:
 python dsa/arrays.py
 ```
 
-No third-party packages are required for these starter tests.
+Run string and hashing tests: `python dsa/strings.py`.
+
+No third-party packages are required for these tests.
