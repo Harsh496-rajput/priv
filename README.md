@@ -4,7 +4,7 @@ A work-in-progress Python data structures and algorithms practice repository.
 
 - [200-question practice sheet](dsa/QUESTIONS.md): topic-wise problem prompts, not a complete solution set.
 - [Practice roadmap](dsa/README.md): implemented problems and planned curriculum.
-- [Array solutions and unit tests](dsa/arrays.py): eight algorithms with complexity notes.
+- [Array solutions and unit tests](dsa/arrays.py): twelve algorithms with complexity notes.
 - [Dynamic programming solutions and tests](dsa/dynamic_programming.py): 10 problems (questions 156–159, 161–165, 172).
 - [Stack and queue solutions and tests](dsa/stacks.py): 8 problems (questions 85–90, 93, 96).
 - [String and hashing solutions and tests](dsa/strings.py): 10 problems (questions 31–37, 41–43).

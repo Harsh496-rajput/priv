@@ -2,10 +2,14 @@
 
 Goal: 200 distinct practice problems, organized by topic. Each solution should include complexity notes and executable tests.
 
-## Available problems (80/200)
+## Available problems (84/200)
 
 - Two sum
 - Binary search
+- First and last occurrence
+- Search rotated sorted array
+- Find peak element
+- Search a sorted matrix
 - Maximum subarray
 - Minimum subarray sum
 - Maximum product subarray
