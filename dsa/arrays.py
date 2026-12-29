@@ -167,6 +167,78 @@ def search_matrix(matrix, target):
     return False
 
 
+def remove_sorted_duplicates(nums):
+    """Compact adjacent duplicates in place and return the unique prefix length. O(n)/O(1)."""
+    write = 0
+    for item in nums:
+        if write == 0 or item != nums[write - 1]:
+            nums[write] = item
+            write += 1
+    return write
+
+
+def rotate_right(nums, steps):
+    """Return a rotated copy. Negative steps rotate left. O(n) time and space."""
+    if not nums:
+        return []
+    steps %= len(nums)
+    return nums[-steps:] + nums[:-steps]
+
+
+def merge_sorted(left, right):
+    """Merge ascending lists, preserving ties. O(n+m) time and output space."""
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+
+def majority_element(nums):
+    """Find a strict majority in a sequence or return None. O(n) time and O(1) space."""
+    candidate, votes = None, 0
+    for item in nums:
+        if votes == 0:
+            candidate = item
+        votes += 1 if candidate == item else -1
+    # The voting pass alone cannot tell whether a majority exists.
+    if sum(item == candidate for item in nums) > len(nums) // 2:
+        return candidate
+    return None
+
+
+def second_largest(nums):
+    """Second distinct largest number, or None. O(n) time and O(1) space."""
+    first = second = None
+    for value in nums:
+        if first is None or value > first:
+            second, first = first, value
+        elif value != first and (second is None or value > second):
+            second = value
+    return second
+
+
+def product_except_self(nums):
+    """Return products without division. O(n) time and O(1) space beyond output."""
+    result = []
+    prefix = 1
+    for value in nums:
+        result.append(prefix)
+        prefix *= value
+    suffix = 1
+    for i in range(len(nums) - 1, -1, -1):
+        result[i] *= suffix
+        suffix *= nums[i]
+    return result
+
+
 class ArrayTests(unittest.TestCase):
     def test_two_sum(self):
         self.assertEqual(two_sum([3, 3], 6), (0, 1))

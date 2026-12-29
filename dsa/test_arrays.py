@@ -6,11 +6,45 @@ import unittest
 from arrays import (
     binary_search, equal_range, max_circular_subarray, max_product_subarray,
     max_subarray, min_subarray, move_zeroes, peak_index, search_matrix,
-    search_rotated, two_sum,
+    search_rotated, two_sum, majority_element, merge_sorted, product_except_self,
+    remove_sorted_duplicates, rotate_right, second_largest,
 )
 
 
 class ArrayRegressionTests(unittest.TestCase):
+    def test_sorted_compaction(self):
+        for source in ([], [2], [-1, -1, 0, 0, 0, 2], [1, 1, 1]):
+            nums = source.copy()
+            count = remove_sorted_duplicates(nums)
+            self.assertEqual(nums[:count], sorted(set(source)))
+
+    def test_rotation_and_nonmutation(self):
+        values = [1, 2, 3, 4]
+        for k in range(-9, 10):
+            rotated = rotate_right(values, k)
+            self.assertEqual(rotated, [values[(i - k) % len(values)] for i in range(4)])
+            self.assertIsNot(rotated, values)
+        self.assertEqual(rotate_right([], 2), [])
+
+    def test_merge_sorted(self):
+        for a in ([], [0], [1, 1, 3]):
+            for b in ([], [-1, 1, 2], [5, 6]):
+                self.assertEqual(merge_sorted(a, b), sorted(a + b))
+
+    def test_majority_and_distinct_runner_up(self):
+        for size in range(6):
+            for values in itertools.product((-3, -1, 0), repeat=size):
+                ordered = sorted(set(values))
+                majority = next((x for x in ordered if values.count(x) > size // 2), None)
+                self.assertEqual(majority_element(values), majority)
+                self.assertEqual(second_largest(values), ordered[-2] if len(ordered) >= 2 else None)
+
+    def test_products_including_zeroes(self):
+        for size in range(6):
+            for values in itertools.product((-2, 0, 3), repeat=size):
+                expected = [prod(values[:i] + values[i+1:]) for i in range(size)]
+                self.assertEqual(product_except_self(values), expected)
+
     def test_two_sum_matches_brute_force(self):
         for size in range(5):
             for values in itertools.product((-1, 0, 1), repeat=size):
