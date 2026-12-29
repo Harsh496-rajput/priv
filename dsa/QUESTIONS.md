@@ -1,6 +1,6 @@
 # 200 DSA practice questions
 
-Use Python 3. For each problem, write a solution, explain time and space complexity, and test normal, boundary and invalid inputs where applicable. These are practice prompts, not completed solutions. Five starter solutions are available in `arrays.py`.
+Use Python 3. For each problem, write a solution, explain time and space complexity, and test normal, boundary and invalid inputs where applicable. These are practice prompts, not completed solutions. Find implemented solutions and test commands in the [practice roadmap](README.md).
 
 ## Arrays and searching
 
