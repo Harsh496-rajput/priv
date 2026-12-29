@@ -9,6 +9,8 @@ A work-in-progress Python data structures and algorithms practice repository.
 - [Stack and queue solutions and tests](dsa/stacks.py): 8 problems (questions 85–90, 93, 96).
 - [String and hashing solutions and tests](dsa/strings.py): 10 problems (questions 31–37, 41–43).
 
+- [Linked list solutions and tests](dsa/linked_lists.py): 10 problems (questions 61–65, 67, 68, 70, 71, 73).
+
 ## Run the starter tests
 
 From the repository root, using Python 3:
@@ -18,5 +20,7 @@ python dsa/arrays.py
 ```
 
 Run string and hashing tests: `python dsa/strings.py`.
+
+Run linked list tests: `python dsa/linked_lists.py`.
 
 No third-party packages are required for these tests.
