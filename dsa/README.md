@@ -2,7 +2,7 @@
 
 Goal: 200 distinct practice problems, organized by topic. Each solution should include complexity notes and executable tests.
 
-## Available problems (84/200)
+## Available problems (90/200)
 
 - Two sum
 - Binary search
@@ -16,6 +16,12 @@ Goal: 200 distinct practice problems, organized by topic. Each solution should i
 - Maximum circular subarray
 - Move zeroes
 - Contains duplicate
+- Remove duplicates from a sorted array
+- Rotate an array
+- Merge sorted arrays
+- Majority element
+- Second largest distinct element
+- Product except self
 
 - String and hashing: [10 solutions and tests](./strings.py) (questions 31–37, 41–43)
 
