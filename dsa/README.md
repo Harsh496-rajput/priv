@@ -2,7 +2,7 @@
 
 Goal: 200 distinct practice problems, organized by topic. Each solution should include complexity notes and executable tests.
 
-## Available problems (67/200)
+## Available problems (77/200)
 
 - Two sum
 - Binary search
@@ -22,6 +22,8 @@ Goal: 200 distinct practice problems, organized by topic. Each solution should i
 
 - Binary tree: [13 solutions and tests](./trees.py) (questions 101–113)
 
+- Backtracking and greedy: [10 solutions and tests](./greedy.py) (questions 186–188, 192–193, 196–200)
+
 Run the array tests from the repository root:
 
 ```sh
@@ -39,6 +41,8 @@ Run linked list tests: `python dsa/linked_lists.py`.
 Run graph tests: `python dsa/graphs.py`.
 
 Run binary tree tests: `python dsa/trees.py`.
+
+Run backtracking and greedy tests: `python dsa/greedy.py`.
 
 ## Planned curriculum
 
