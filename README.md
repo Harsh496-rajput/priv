@@ -15,6 +15,8 @@ A work-in-progress Python data structures and algorithms practice repository.
 
 - [Binary tree solutions and tests](dsa/trees.py): 13 problems (questions 101–113).
 
+- [Backtracking and greedy solutions and tests](dsa/greedy.py): 10 problems (questions 186–188, 192–193, 196–200).
+
 ## Run the starter tests
 
 From the repository root, using Python 3:
@@ -30,5 +32,7 @@ Run linked list tests: `python dsa/linked_lists.py`.
 Run graph tests: `python dsa/graphs.py`.
 
 Run binary tree tests: `python dsa/trees.py`.
+
+Run backtracking and greedy tests: `python dsa/greedy.py`.
 
 No third-party packages are required for these tests.
