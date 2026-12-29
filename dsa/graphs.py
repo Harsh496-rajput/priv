@@ -42,7 +42,7 @@ def connected_components(graph):
 
 def number_of_islands(grid):
     """Count 4-neighbor islands in rectangular 0/1 grid. O(rows*cols) time/space."""
-    if not grid or not grid[0]:
+    if not grid:
         return 0
     rows, cols = len(grid), len(grid[0])
     if any(len(row)!=cols for row in grid):
@@ -190,6 +190,12 @@ class GraphTests(unittest.TestCase):
     def test_islands(self):
         self.assertEqual(number_of_islands([[1,0,1],[1,0,0]]),2)
         self.assertEqual(number_of_islands([]),0)
+
+    def test_island_grid_shape(self):
+        self.assertEqual(number_of_islands([[], []]), 0)
+        for grid in ([[], [1]], [[1], []], [[0, 1], [1]]):
+            with self.subTest(grid=grid), self.assertRaises(ValueError):
+                number_of_islands(grid)
 
     def test_undirected_cycle(self):
         self.assertFalse(undirected_cycle({0:[1],1:[0,2],2:[1]}))
