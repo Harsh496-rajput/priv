@@ -2,7 +2,7 @@
 
 Goal: 200 distinct practice problems, organized by topic. Each solution should include complexity notes and executable tests.
 
-## Available problems (23/200)
+## Available problems (33/200)
 
 - Two sum
 - Binary search
@@ -14,6 +14,8 @@ Goal: 200 distinct practice problems, organized by topic. Each solution should i
 
 - Stack and queue: [8 solutions and tests](./stacks.py) (questions 85–90, 93, 96)
 
+- Dynamic programming: [10 solutions and tests](./dynamic_programming.py) (questions 156–159, 161–165, 172)
+
 Run the array tests from the repository root:
 
 ```sh
@@ -23,6 +25,8 @@ python dsa/arrays.py
 Run string and hashing tests: `python dsa/strings.py`.
 
 Run stack and queue tests: `python dsa/stacks.py`.
+
+Run dynamic programming tests: `python dsa/dynamic_programming.py`.
 
 ## Planned curriculum
 
