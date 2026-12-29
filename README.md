@@ -13,6 +13,8 @@ A work-in-progress Python data structures and algorithms practice repository.
 
 - [Graph solutions and tests](dsa/graphs.py): 11 problems (questions 131–134, 137–139, 142–145).
 
+- [Binary tree solutions and tests](dsa/trees.py): 13 problems (questions 101–113).
+
 ## Run the starter tests
 
 From the repository root, using Python 3:
@@ -26,5 +28,7 @@ Run string and hashing tests: `python dsa/strings.py`.
 Run linked list tests: `python dsa/linked_lists.py`.
 
 Run graph tests: `python dsa/graphs.py`.
+
+Run binary tree tests: `python dsa/trees.py`.
 
 No third-party packages are required for these tests.
