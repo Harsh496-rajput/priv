@@ -1,8 +1,12 @@
 """Regression tests. Run from the repository root: python -m unittest discover -s dsa -p 'test_*.py'."""
 import itertools
+from math import prod
 import unittest
 
-from arrays import binary_search, max_subarray, move_zeroes, two_sum
+from arrays import (
+    binary_search, max_circular_subarray, max_product_subarray, max_subarray,
+    min_subarray, move_zeroes, two_sum,
+)
 
 
 class ArrayRegressionTests(unittest.TestCase):
@@ -25,6 +29,21 @@ class ArrayRegressionTests(unittest.TestCase):
                 expected = max(sum(values[i:j]) for i in range(size)
                                for j in range(i + 1, size + 1))
                 self.assertEqual(max_subarray(values), expected)
+
+    def test_subarray_variants_against_enumeration(self):
+        for size in range(1, 6):
+            for values in itertools.product((-2, 0, 3), repeat=size):
+                parts = [values[i:j] for i in range(size) for j in range(i + 1, size + 1)]
+                circular = [sum((values * 2)[i:i + length])
+                            for i in range(size) for length in range(1, size + 1)]
+                self.assertEqual(min_subarray(values), min(map(sum, parts)))
+                self.assertEqual(max_product_subarray(values), max(map(prod, parts)))
+                self.assertEqual(max_circular_subarray(values), max(circular))
+
+    def test_empty_subarray_input(self):
+        for solve in (min_subarray, max_product_subarray, max_circular_subarray):
+            with self.subTest(solve=solve), self.assertRaises(ValueError):
+                solve([])
 
     def test_move_zeroes_preserves_identity_and_order(self):
         for size in range(6):
