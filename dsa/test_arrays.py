@@ -4,8 +4,9 @@ from math import prod
 import unittest
 
 from arrays import (
-    binary_search, max_circular_subarray, max_product_subarray, max_subarray,
-    min_subarray, move_zeroes, two_sum,
+    binary_search, equal_range, max_circular_subarray, max_product_subarray,
+    max_subarray, min_subarray, move_zeroes, peak_index, search_matrix,
+    search_rotated, two_sum,
 )
 
 
@@ -53,6 +54,38 @@ class ArrayRegressionTests(unittest.TestCase):
                 expected += [0] * values.count(0)
                 self.assertIs(move_zeroes(original), original)
                 self.assertEqual(original, expected)
+
+    def test_equal_ranges(self):
+        for size in range(6):
+            for values in itertools.combinations_with_replacement(range(3), size):
+                for target in range(-1, 4):
+                    hits = [i for i, n in enumerate(values) if n == target]
+                    expected = (hits[0], hits[-1]) if hits else (-1, -1)
+                    self.assertEqual(equal_range(values, target), expected)
+
+    def test_rotations(self):
+        self.assertEqual(search_rotated([], 1), -1)
+        for size in range(1, 12):
+            nums = list(range(0, 2 * size, 2))
+            for pivot in range(size):
+                rotated = nums[pivot:] + nums[:pivot]
+                for target in range(-1, size * 2 + 1):
+                    expected = rotated.index(target) if target in rotated else -1
+                    self.assertEqual(search_rotated(rotated, target), expected)
+
+    def test_peak_including_ties(self):
+        self.assertEqual(peak_index([]), -1)
+        for size in range(1, 6):
+            for values in itertools.product(range(3), repeat=size):
+                i = peak_index(values)
+                self.assertTrue(0 <= i < size)
+                self.assertTrue(i == 0 or values[i] >= values[i-1])
+                self.assertTrue(i + 1 == size or values[i] >= values[i+1])
+
+    def test_matrix_boundaries(self):
+        for matrix in ([], [[]], [[1]], [[2, 4, 5], [8, 8, 11]], [[0], [1], [7]]):
+            for target in range(-1, 13):
+                self.assertEqual(search_matrix(matrix, target), any(target in row for row in matrix))
 
     def test_binary_search_with_duplicates_and_missing_targets(self):
         for size in range(6):

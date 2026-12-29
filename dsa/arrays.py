@@ -96,6 +96,77 @@ def max_circular_subarray(nums):
     return max(best, sum(nums) - min_subarray(nums))
 
 
+def equal_range(nums, target):
+    """First and last matching indices in sorted input. O(log n) time, O(1) space."""
+    def bound(upper):
+        lo, hi = 0, len(nums)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if nums[mid] < target or (upper and nums[mid] == target):
+                lo = mid + 1
+            else:
+                hi = mid
+        return lo
+
+    first = bound(False)
+    if first == len(nums) or nums[first] != target:
+        return -1, -1
+    return first, bound(True) - 1
+
+
+def search_rotated(nums, target):
+    """Find a target in a rotated strictly increasing list. O(log n) time, O(1) space."""
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        # At least one half remains sorted across the rotation.
+        if nums[lo] <= nums[mid]:
+            if nums[lo] <= target < nums[mid]:
+                hi = mid - 1
+            else:
+                lo = mid + 1
+        elif nums[mid] < target <= nums[hi]:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+
+def peak_index(nums):
+    """Find a local maximum (ties allowed), or -1 if empty. O(log n) time, O(1) space."""
+    if not nums:
+        return -1
+    lo, hi = 0, len(nums) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if nums[mid] < nums[mid + 1]:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+
+def search_matrix(matrix, target):
+    """Search a rectangular, row-major sorted matrix. O(log(rows*cols)) time, O(1) space."""
+    if not matrix or not matrix[0]:
+        return False
+    cols = len(matrix[0])
+    lo, hi = 0, len(matrix) * cols - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        row, col = divmod(mid, cols)
+        value = matrix[row][col]
+        if value == target:
+            return True
+        if value < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return False
+
+
 class ArrayTests(unittest.TestCase):
     def test_two_sum(self):
         self.assertEqual(two_sum([3, 3], 6), (0, 1))
